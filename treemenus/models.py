@@ -2,7 +2,7 @@ from itertools import chain
 
 from django.db import models
 from django.db.models import CASCADE
-from django.utils.translation import ugettext, ugettext_lazy as _
+from django.utils.translation import gettext, gettext_lazy as _
 
 
 class MenuItem(models.Model):
@@ -117,7 +117,7 @@ class Menu(models.Model):
     def save(self, force_insert=False, **kwargs):
         if not self.root_item:
             root_item = MenuItem()
-            root_item.caption = ugettext('root')
+            root_item.caption = gettext('root')
             if not self.pk:  # If creating a new object (i.e does not have a pk yet)
                 super(Menu, self).save(force_insert, **kwargs)  # Save, so that it gets a pk
                 force_insert = False

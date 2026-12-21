@@ -1,22 +1,16 @@
 import re
 
 import django
-try:
-    from django.conf.urls import url
-    from django.views.generic import RedirectView
-except ImportError:  # Django < 1.4
-    from django.conf.urls.defaults import url
+from django.urls import re_path as url
+from django.views.generic import RedirectView
 from django.contrib import admin
 from django.contrib.admin.utils import unquote
 from django.core.exceptions import PermissionDenied
 from django.http import HttpResponseRedirect, Http404
 from django.http import HttpResponsePermanentRedirect
 from django.utils.html import escape
-from django.utils.translation import ugettext as _
-try:
-    from django.utils.encoding import force_text
-except ImportError:  # Django < 1.5
-    from django.utils.encoding import force_unicode as force_text
+from django.utils.encoding import force_str
+from django.utils.translation import gettext as _
 
 from treemenus.models import Menu, MenuItem
 from treemenus.utils import get_parent_choices, MenuItemChoiceField, move_item_or_clean_ranks
@@ -202,9 +196,9 @@ class MenuAdmin(admin.ModelAdmin):
 
         if menu_item.rank < menu_item.siblings().count():
             move_item_or_clean_ranks(menu_item, 1)
-            msg = _('The menu item "%s" was moved successfully.') % force_text(menu_item)
+            msg = _('The menu item "%s" was moved successfully.') % force_str(menu_item)
         else:
-            msg = _('The menu item "%s" is not allowed to move down.') % force_text(menu_item)
+            msg = _('The menu item "%s" is not allowed to move down.') % force_str(menu_item)
 
         if django.VERSION >= (1, 4):
             self.message_user(request, message=msg)
@@ -219,9 +213,9 @@ class MenuAdmin(admin.ModelAdmin):
 
         if menu_item.rank > 0:
             move_item_or_clean_ranks(menu_item, -1)
-            msg = _('The menu item "%s" was moved successfully.') % force_text(menu_item)
+            msg = _('The menu item "%s" was moved successfully.') % force_str(menu_item)
         else:
-            msg = _('The menu item "%s" is not allowed to move up.') % force_text(menu_item)
+            msg = _('The menu item "%s" is not allowed to move up.') % force_str(menu_item)
 
         if django.VERSION >= (1, 4):
             self.message_user(request, message=msg)
